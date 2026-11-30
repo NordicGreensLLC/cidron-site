@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse Lab | Cidron Designs</title>
+<meta name="description" content="Mouse Lab: try every Cidron cursor effect on one quiet, dark page, from lightsabers and a seed garden to coffee steam and paw prints. Pick one and move your mouse or drag a finger.">
+<meta property="og:title" content="Mouse Lab | Cidron Designs">
+<meta property="og:description" content="Try every Cidron cursor effect on one page: lightsabers, a seed garden, coffee steam, paw prints and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cidrondesigns.com/showcase/mouse-lab.html">
+<meta property="og:image" content="https://cidrondesigns.com/img/cidron-logo-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/cidron-logo-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../img/cidron-logo-180.png">
+<link rel="stylesheet" href="mouse-lab.css">
+</head>
+<body class="lab" data-pal="#22e6ff,#ff2e93,#ffd166,#8f5bff,#2dffb2" data-emoji="🐤,🌞,🌈,⭐,🎁,🍪">
+<h1 class="sr">Cidron Mouse Lab: cursor effect demos</h1>
+<canvas id="lab-bg" aria-hidden="true"></canvas>
+<div class="lab-space" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<aside class="lab-panel" id="lab-panel" aria-label="Cursor effect picker">
+  <div class="lab-bar">
+    <a class="lab-logo" href="../index.html" aria-label="Cidron home"><img src="../img/cidron-logo-128.png" srcset="../img/cidron-logo-128.png 1x, ../img/cidron-logo-256.png 2x" width="28" height="28" alt=""></a>
+    <button type="button" class="lab-arrow" id="lab-prev" aria-label="Previous effect">&#8249;</button>
+    <button type="button" class="lab-cur" id="lab-toggle" aria-expanded="false" aria-controls="lab-drawer"><small>Mouse Lab</small><b id="lab-name" aria-live="polite">Lightsaber</b></button>
+    <button type="button" class="lab-arrow" id="lab-next" aria-label="Next effect">&#8250;</button>
+    <a class="lab-btn" href="mailto:CidronDesigns@gmail.com?subject=Cidron%20cursor%20effects">Email me</a>
+  </div>
+  <div class="lab-drawer" id="lab-drawer">
+    <fieldset class="lab-saber" id="lab-saber"><legend>Blade color</legend>
+      <label class="sw" style="--c:#3fa9ff"><input type="radio" name="lab-saber" value="blue" checked><span>Blue</span></label>
+      <label class="sw" style="--c:#47ff6a"><input type="radio" name="lab-saber" value="green"><span>Green</span></label>
+      <label class="sw" style="--c:#ff3b3b"><input type="radio" name="lab-saber" value="red"><span>Red</span></label>
+      <label class="sw" style="--c:#b45bff"><input type="radio" name="lab-saber" value="purple"><span>Purple</span></label>
+    </fieldset>
+    <fieldset class="lab-fx"><legend>Pick a cursor effect</legend><div id="lab-list"></div></fieldset>
+  </div>
+</aside>
+<noscript><p class="lab-ns">Mouse Lab needs JavaScript to show the cursor effects. <a href="mailto:CidronDesigns@gmail.com">Email me</a></p></noscript>
+<script src="mouse-lab.js"></script>
+</body>
+</html>

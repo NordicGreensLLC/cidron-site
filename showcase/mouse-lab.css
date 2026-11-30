@@ -1,0 +1,47 @@
+/* Cidron Mouse Lab (standalone styles for showcase/mouse-lab.html) */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:#05060f}
+body.lab{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#f4f1ff;background:#05060f;min-height:100vh;overflow-x:clip;--a3:#ffd166;--ink:#0a0d26}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#lab-bg{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:50;pointer-events:none}
+.lab-space{position:relative;z-index:1;height:360vh}
+.lab-panel{position:fixed;left:14px;bottom:14px;z-index:60;max-width:calc(100vw - 28px);background:rgba(10,12,32,.74);border:1px solid rgba(255,255,255,.14);border-radius:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 40px -14px rgba(0,0,0,.7)}
+.lab-bar{display:flex;align-items:center;gap:6px;padding:7px 8px}
+.lab-logo{display:block;flex:none;border-radius:8px}
+.lab-logo img{display:block;border-radius:8px;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.lab-logo:hover img{transform:rotate(-12deg) scale(1.12)}
+.lab-panel button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.lab-arrow{width:30px;height:30px;border-radius:50%;font-size:1.3rem;line-height:1;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.04)!important;transition:background .2s,transform .2s}
+.lab-arrow:hover{background:rgba(255,255,255,.14)!important;transform:scale(1.08)}
+.lab-cur{display:flex;flex-direction:column;align-items:flex-start;min-width:9.5em;padding:2px 8px;border-radius:10px;text-align:left}
+.lab-cur small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#b9b6e0}
+.lab-cur b{font-size:.92rem;font-weight:800;white-space:nowrap}
+.lab-cur b::after{content:" \25BE";font-size:.7em;opacity:.7}
+.lab-cur[aria-expanded="true"] b::after{content:" \25B4"}
+.lab-cur:hover{background:rgba(255,255,255,.06)!important}
+.lab-btn{display:inline-block;flex:none;margin-left:4px;background:var(--a3);color:var(--ink);font-weight:800;text-decoration:none;padding:7px 13px;border-radius:999px;font-size:.82rem;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.lab-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px -6px var(--a3)}
+.lab-panel :focus-visible{outline:2px solid #22e6ff;outline-offset:2px}
+.lab-drawer{display:none;max-height:min(56vh,440px);overflow:auto;padding:4px 12px 12px;border-top:1px solid rgba(255,255,255,.1);width:min(430px,calc(100vw - 30px));overscroll-behavior:contain}
+.lab-panel.open .lab-drawer{display:block}
+fieldset{border:0;min-width:0}
+legend{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#b9b6e0;padding:8px 0 4px}
+.lab-grp{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#8d8ab8;margin:8px 0 4px}
+.lab-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lab-chips label,.lab-saber label{position:relative;cursor:pointer}
+.lab-chips input,.lab-saber input{position:absolute;opacity:0;width:1px;height:1px}
+.lab-chips span{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);transition:background .2s,color .2s,border-color .2s}
+.lab-chips label:hover span{background:rgba(255,255,255,.12)}
+.lab-chips input:checked+span{background:#22e6ff;color:#0a0d26;border-color:transparent}
+.lab-chips input:focus-visible+span,.lab-saber input:focus-visible+span{outline:2px solid #ffd166;outline-offset:2px}
+.lab-saber{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lab-saber legend{width:100%}
+.lab-saber[hidden]{display:none}
+.lab-saber span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;border:1.5px solid rgba(255,255,255,.14)}
+.lab-saber span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.lab-saber input:checked+span{border-color:var(--c);background:rgba(255,255,255,.08)}
+.lab-ns{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;text-align:center;color:#b9b6e0}
+.lab-ns a{color:#ffd166}
+@media (max-width:480px){.lab-panel{left:8px;right:8px;bottom:8px;max-width:none}.lab-bar{gap:4px}.lab-cur{min-width:0;flex:1}.lab-btn{padding:7px 10px}.lab-drawer{width:auto}}
+@media (prefers-reduced-motion:reduce){.lab-logo img,.lab-btn,.lab-arrow{transition:none}}
