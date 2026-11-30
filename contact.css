@@ -1,0 +1,48 @@
+/* Contact page only — does not change sitewide CSS */
+.top .navlink[aria-current="page"]{background:var(--gold);color:var(--ink)}
+.contact-hero{padding-top:9vh;padding-bottom:4vh;background:var(--pine);border-top:none}
+.contact-hero h1{max-width:16ch}
+.contact-hero .sub{margin-bottom:0}
+.contact-hero .sub a{color:var(--gold);font-weight:800;text-underline-offset:3px}
+.contact-hero .sub a:hover{color:var(--cream)}
+.contact .contact-card{max-width:720px;text-align:left;padding:36px 30px 32px}
+.contact .contact-card h2{margin-bottom:10px;text-align:center}
+.contact .contact-card > .lead{text-align:center;margin:-4px 0 28px}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.contact-form .full{grid-column:1/-1}
+.contact-form label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:.92rem}
+.contact-form .hint{font-weight:600;font-size:.8rem;opacity:.75}
+.contact-form input,
+.contact-form select,
+.contact-form textarea{
+  font:inherit;font-weight:600;color:var(--ink);background:#fff;
+  border:3px solid var(--ink);border-radius:12px;padding:10px 12px;
+  box-shadow:3px 3px 0 var(--ink);width:100%;
+}
+.contact-form textarea{min-height:140px;resize:vertical;line-height:1.45}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus{
+  outline:3px solid var(--gold);outline-offset:2px;
+}
+.contact-form .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
+.contact-form button[type="submit"]{
+  font:inherit;cursor:pointer;appearance:none;border:3px solid var(--ink);
+}
+.contact-form button[type="submit"]:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:5px 5px 0 var(--ink)}
+.contact-status{font-weight:800;min-height:1.4em}
+.contact-status[data-state="ok"]{color:var(--pine2,#2F6B3E)}
+.contact-status[data-state="error"]{color:var(--berry,#A3192F)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.goal-more[hidden]{display:none}
+@media (max-width:760px){
+  .contact-hero{padding-top:7vh}
+  .contact-form{grid-template-columns:1fr}
+  .top{gap:8px 12px}
+  .top .navlink{font-size:.85rem;padding:6px 8px}
+}
+/* Keep the sleigh visible in the margins, but never over the form fields. */
+.contact{position:relative;z-index:25}
+.contact .contact-card{position:relative;z-index:26;background:var(--cream)}
+#santa{z-index:15}
+

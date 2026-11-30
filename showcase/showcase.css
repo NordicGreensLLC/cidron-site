@@ -260,3 +260,11 @@ body.th-lantern{--bg:#0e2a1c;--ink:#fff6e0;--mut:#d6c9a0;--a1:#e9b23f;--a2:#ff8a
 .th-lantern .big-n{-webkit-text-stroke:2px var(--a1)}
 .th-lantern .sc-top{border-bottom:2px solid var(--a1)}
 .th-lantern .marq{background:rgba(120,12,32,.85)}
+
+/* About / Contact text links in the showcase header */
+.sc-top .page-link{font-size:.85rem;text-decoration:none;opacity:.8;margin-left:4px;font-weight:800;white-space:nowrap}
+.sc-top .page-link:hover{opacity:1;text-decoration:underline}
+.sc-top .page-link[aria-current="page"]{opacity:1}
+@media (max-width:760px){
+  .sc-top .page-link{font-size:.75rem;margin-left:2px}
+}

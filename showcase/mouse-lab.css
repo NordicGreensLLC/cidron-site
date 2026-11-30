@@ -45,3 +45,8 @@ legend{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#b9b
 .lab-ns a{color:#ffd166}
 @media (max-width:480px){.lab-panel{left:8px;right:8px;bottom:8px;max-width:none}.lab-bar{gap:4px}.lab-cur{min-width:0;flex:1}.lab-btn{padding:7px 10px}.lab-drawer{width:auto}}
 @media (prefers-reduced-motion:reduce){.lab-logo img,.lab-btn,.lab-arrow{transition:none}}
+
+.lab-nav{font-size:.78rem;font-weight:800;text-decoration:none;color:inherit;opacity:.85;white-space:nowrap;padding:0 6px}
+.lab-nav:hover{opacity:1;text-decoration:underline}
+.lab-nav[aria-current="page"]{opacity:1}
+@media (max-width:480px){.lab-nav{font-size:.7rem;padding:0 4px}}

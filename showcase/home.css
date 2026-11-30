@@ -14,3 +14,4 @@
 .sc-card strong{font-size:1.2rem;padding:0 16px}
 .sc-card em{font-style:normal;font-size:.9rem;padding:0 16px;opacity:.8}
 @media (prefers-reduced-motion:reduce){.sc-card .sc-art i{animation:none}}
+.top .navlink[aria-current="page"]{background:var(--gold);color:var(--ink)}
