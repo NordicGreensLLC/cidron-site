@@ -36,7 +36,7 @@
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .goal-more[hidden]{display:none}
 @media (max-width:760px){
-  .contact-hero{padding-top:7vh}
+  .contact-hero{padding-top:8.5rem}
   .contact-form{grid-template-columns:1fr}
   .top{gap:8px 12px}
   .top .navlink{font-size:.85rem;padding:6px 8px}

@@ -15,3 +15,17 @@
 .sc-card em{font-style:normal;font-size:.9rem;padding:0 16px;opacity:.8}
 @media (prefers-reduced-motion:reduce){.sc-card .sc-art i{animation:none}}
 .top .navlink[aria-current="page"]{background:var(--gold);color:var(--ink)}
+/* Room for service links in the main header */
+.top{flex-wrap:wrap;gap:8px 10px}
+.top .site-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;flex:1 1 auto}
+@media (max-width:900px){
+  .top .navlink{font-size:.85rem;padding:5px 8px}
+}
+@media (max-width:760px){
+  .top{justify-content:flex-start;row-gap:8px}
+  .top .logo{order:1}
+  .top .btn.small{order:2;margin-left:auto}
+  .top .site-nav{order:3;flex:1 1 100%;justify-content:flex-start;gap:2px 0}
+  .top .navlink{font-size:.8rem;padding:5px 7px}
+  .about-hero,.contact-hero,.svc-hero,.hero{padding-top:8.5rem}
+}

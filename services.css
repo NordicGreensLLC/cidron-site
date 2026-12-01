@@ -1,0 +1,39 @@
+/* Service pages only — does not change sitewide CSS */
+.svc-hero{padding-top:9vh;padding-bottom:4vh;background:var(--pine);border-top:none}
+.svc-hero h1{max-width:18ch}
+.svc-hero .sub{margin-bottom:0;max-width:36em}
+.svc-copy{background:var(--pine);color:var(--cream);max-width:46em}
+.svc-copy p{font-size:1.12rem;margin:0 0 1.15em;max-width:40em}
+.svc-copy a{color:var(--gold);font-weight:800;text-underline-offset:3px}
+.svc-copy a:hover{color:var(--cream)}
+.svc-hero + .svc-copy{padding-top:0}
+.svc-copy h2{margin-top:.2em}
+.svc-copy h2 + p + h2,
+.svc-copy p + h2{margin-top:1.6em}
+.svc-includes .note,
+.svc-related .note{margin-bottom:28px}
+.svc-includes .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.svc-related .cards{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.svc-includes .offer,
+.svc-related .offer,
+.svc-process .offer{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+a.offer{cursor:pointer}
+a.offer:hover{animation:wiggle .5s ease}
+.svc-includes .offer h3,
+.svc-related .offer h3,
+.svc-process .offer h3{margin:0}
+.svc-includes .offer p,
+.svc-related .offer p,
+.svc-process .offer p{margin:0;font-size:.98rem}
+.svc-includes .offer a{color:var(--pine2,#2F6B3E);font-weight:800;text-underline-offset:3px}
+.svc-related .tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 9px;margin-bottom:8px;width:max-content}
+.svc-related .go{font-size:.82rem;font-weight:800;color:var(--pine2,#2F6B3E);margin-top:8px}
+.svc-process{background:var(--pine);color:var(--cream)}
+.svc-process .note{margin-bottom:28px;max-width:40em}
+.svc-steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;max-width:1100px}
+.svc-num{display:inline-block;font-size:.8rem;font-weight:900;letter-spacing:.08em;color:var(--ink);background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:2px 9px;width:max-content;margin-bottom:6px}
+@media (max-width:760px){.svc-hero{padding-top:8.5rem}}
+/* Keep the sleigh visible in the margins, but never over the contact card. */
+.contact{position:relative;z-index:25}
+.contact .contact-card{position:relative;z-index:26;background:var(--cream)}
+#santa{z-index:15}
