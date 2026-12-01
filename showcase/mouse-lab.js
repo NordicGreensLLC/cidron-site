@@ -252,22 +252,23 @@ TR.paws={label:'Paw Prints',make:function(){var pr=[],st=stepper(36),side=1,i0=0
   g.save();g.translate(P.x,P.y);g.rotate(sin(t*3)*.25);g.fillStyle='#fff6e6';g.fillRect(-9,-2.5,18,5);[[-9,-3],[-9,3],[9,-3],[9,3]].forEach(function(o){g.beginPath();g.arc(o[0],o[1],3.6,0,TAU);g.fill()});g.restore();glow(g,P.x,P.y,24,C(0),.3)}}}};
 
 TR.tattoo={label:'Tattoo Gun',make:function(){
-  /* ink stays solid 12s, then fades over 10s (22s total). Age is wall-clock (t), not capped frame dt. */
+  /* ink stays solid 12s, then fades over 10s (22s total). Age is wall-clock (t), not capped frame dt.
+     Line is ~40% of the original width (jitter/radius/step * .4). Solid #000 only. Gun drawn at .7. */
   var ink=[],i0=0,lx,ly,MAX=9000,HOLD=12,FADE=10,LIFE=22;
   function overLab(){if(!panel)return false;var r=panel.getBoundingClientRect();return P.x>=r.left&&P.x<=r.right&&P.y>=r.top&&P.y<=r.bottom}
-  function stamp(x,y,n,t){for(var i=0;i<n;i++)ink.push({x:x+rr(-1.7,1.7),y:y+rr(-1.7,1.7),r:rr(.7,2.15),born:t,s:R()<.22?0:1});if(ink.length-i0>MAX)i0=ink.length-MAX}
-  function lay(x,y,t){if(lx==null){stamp(x,y,3,t);lx=x;ly=y;return}var dx=x-lx,dy=y-ly,d=hyp(dx,dy);if(d>140){lx=x;ly=y;stamp(x,y,3,t);return}if(d<.7)return;var n=Math.ceil(d/1.2);for(var i=1;i<=n;i++)stamp(lx+dx*(i/n),ly+dy*(i/n),i===n||R()<.7?2:1,t);lx=x;ly=y}
+  function stamp(x,y,n,t){for(var i=0;i<n;i++)ink.push({x:x+rr(-.68,.68),y:y+rr(-.68,.68),r:rr(.28,.86),born:t});if(ink.length-i0>MAX)i0=ink.length-MAX}
+  function lay(x,y,t){if(lx==null){stamp(x,y,3,t);lx=x;ly=y;return}var dx=x-lx,dy=y-ly,d=hyp(dx,dy);if(d>140){lx=x;ly=y;stamp(x,y,3,t);return}if(d<.28)return;var n=Math.ceil(d/.48);for(var i=1;i<=n;i++)stamp(lx+dx*(i/n),ly+dy*(i/n),i===n||R()<.7?2:1,t);lx=x;ly=y}
   return{draw:function(g,dt,t){
-    function dump(arr,col,a){if(!arr.length)return;g.fillStyle=hexA(col,a);for(var i=0;i<arr.length;i++){var p=arr[i];g.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2)}}
+    function dump(arr){if(!arr.length)return;g.fillStyle='#000';for(var i=0;i<arr.length;i++){var p=arr[i];g.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2)}}
     var nx=P.x+sin(t*92)*.55+sin(t*151)*.22,ny=P.y+cos(t*118)*.4+sin(t*80)*.15;
     var idleNow=!touching&&(t-lastIn>3||!P.ready);
-    if(!idleNow&&!overLab()){lay(nx,ny,t);if(P.hit){for(var b=0;b<12;b++)stamp(nx+rr(-3.2,3.2),ny+rr(-3.2,3.2),1,t);P.hit=0}}else{lx=ly=null}
+    if(!idleNow&&!overLab()){lay(nx,ny,t);if(P.hit){for(var b=0;b<12;b++)stamp(nx+rr(-1.28,1.28),ny+rr(-1.28,1.28),1,t);P.hit=0}}else{lx=ly=null}
     while(i0<ink.length&&t-ink[i0].born>=LIFE)i0++;
     if(i0>2500){ink=ink.slice(i0);i0=0}
-    var bins=[[],[],[]];
-    for(var j=i0;j<ink.length;j++){var p=ink[j],age=t-p.born;if(age<=HOLD)bins[p.s].push(p);else if(age<LIFE&&hash(p.x,p.y)<=1-(age-HOLD)/FADE)bins[2].push(p)}
-    dump(bins[1],'#08080a',1);dump(bins[0],'#1c1c22',.92);dump(bins[2],'#08080a',1);
-    g.save();g.translate(nx,ny);g.rotate(.42+sin(t*68)*.018);
+    var hold=[],fade=[];
+    for(var j=i0;j<ink.length;j++){var p=ink[j],age=t-p.born;if(age<=HOLD)hold.push(p);else if(age<LIFE&&hash(p.x,p.y)<=1-(age-HOLD)/FADE)fade.push(p)}
+    dump(hold);dump(fade);
+    g.save();g.translate(nx,ny);g.rotate(.42+sin(t*68)*.018);g.scale(.7,.7);
     var pump=sin(t*96)*1.1;
     g.strokeStyle='#111';g.lineWidth=2.1;g.lineCap='round';g.beginPath();g.moveTo(13,-48);g.quadraticCurveTo(28,-44,30,-22);g.quadraticCurveTo(32,-8,24,6);g.stroke();
     g.strokeStyle='#d5d8de';g.lineWidth=1.2;g.beginPath();g.moveTo(0,-18);g.lineTo(0,2+pump);g.stroke();
