@@ -50,3 +50,7 @@ legend{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#b9b
 .lab-nav:hover{opacity:1;text-decoration:underline}
 .lab-nav[aria-current="page"]{opacity:1}
 @media (max-width:480px){.lab-nav{font-size:.7rem;padding:0 4px}}
+
+/* hide the OS cursor for Tattoo Gun; keep a pointer on the picker so it stays usable */
+html[data-fx=tattoo],html[data-fx=tattoo] body{cursor:none}
+html[data-fx=tattoo] .lab-panel,html[data-fx=tattoo] .lab-panel *{cursor:pointer}

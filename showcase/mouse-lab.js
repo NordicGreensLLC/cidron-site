@@ -251,9 +251,48 @@ TR.paws={label:'Paw Prints',make:function(){var pr=[],st=stepper(36),side=1,i0=0
   purge(pr,function(p){return p.l<=0});
   g.save();g.translate(P.x,P.y);g.rotate(sin(t*3)*.25);g.fillStyle='#fff6e6';g.fillRect(-9,-2.5,18,5);[[-9,-3],[-9,3],[9,-3],[9,3]].forEach(function(o){g.beginPath();g.arc(o[0],o[1],3.6,0,TAU);g.fill()});g.restore();glow(g,P.x,P.y,24,C(0),.3)}}}};
 
+TR.tattoo={label:'Tattoo Gun',make:function(){
+  /* ink stays solid 12s, then fades over 10s (22s total). Age is wall-clock (t), not capped frame dt. */
+  var ink=[],i0=0,lx,ly,MAX=9000,HOLD=12,FADE=10,LIFE=22;
+  function overLab(){if(!panel)return false;var r=panel.getBoundingClientRect();return P.x>=r.left&&P.x<=r.right&&P.y>=r.top&&P.y<=r.bottom}
+  function stamp(x,y,n,t){for(var i=0;i<n;i++)ink.push({x:x+rr(-1.7,1.7),y:y+rr(-1.7,1.7),r:rr(.7,2.15),born:t,s:R()<.22?0:1});if(ink.length-i0>MAX)i0=ink.length-MAX}
+  function lay(x,y,t){if(lx==null){stamp(x,y,3,t);lx=x;ly=y;return}var dx=x-lx,dy=y-ly,d=hyp(dx,dy);if(d>140){lx=x;ly=y;stamp(x,y,3,t);return}if(d<.7)return;var n=Math.ceil(d/1.2);for(var i=1;i<=n;i++)stamp(lx+dx*(i/n),ly+dy*(i/n),i===n||R()<.7?2:1,t);lx=x;ly=y}
+  return{draw:function(g,dt,t){
+    function dump(arr,col,a){if(!arr.length)return;g.fillStyle=hexA(col,a);for(var i=0;i<arr.length;i++){var p=arr[i];g.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2)}}
+    var nx=P.x+sin(t*92)*.55+sin(t*151)*.22,ny=P.y+cos(t*118)*.4+sin(t*80)*.15;
+    var idleNow=!touching&&(t-lastIn>3||!P.ready);
+    if(!idleNow&&!overLab()){lay(nx,ny,t);if(P.hit){for(var b=0;b<12;b++)stamp(nx+rr(-3.2,3.2),ny+rr(-3.2,3.2),1,t);P.hit=0}}else{lx=ly=null}
+    while(i0<ink.length&&t-ink[i0].born>=LIFE)i0++;
+    if(i0>2500){ink=ink.slice(i0);i0=0}
+    var bins=[[],[],[]];
+    for(var j=i0;j<ink.length;j++){var p=ink[j],age=t-p.born;if(age<=HOLD)bins[p.s].push(p);else if(age<LIFE&&hash(p.x,p.y)<=1-(age-HOLD)/FADE)bins[2].push(p)}
+    dump(bins[1],'#08080a',1);dump(bins[0],'#1c1c22',.92);dump(bins[2],'#08080a',1);
+    g.save();g.translate(nx,ny);g.rotate(.42+sin(t*68)*.018);
+    var pump=sin(t*96)*1.1;
+    g.strokeStyle='#111';g.lineWidth=2.1;g.lineCap='round';g.beginPath();g.moveTo(13,-48);g.quadraticCurveTo(28,-44,30,-22);g.quadraticCurveTo(32,-8,24,6);g.stroke();
+    g.strokeStyle='#d5d8de';g.lineWidth=1.2;g.beginPath();g.moveTo(0,-18);g.lineTo(0,2+pump);g.stroke();
+    g.strokeStyle='#8a8e96';g.lineWidth=.7;g.beginPath();g.moveTo(1.3,-16);g.lineTo(1.3,-2);g.stroke();
+    g.fillStyle='#0a0a0a';g.beginPath();g.moveTo(-1.15,1.2+pump);g.lineTo(0,3.1+pump);g.lineTo(1.15,1.2+pump);g.closePath();g.fill();
+    g.fillStyle='rgba(10,10,12,.5)';g.beginPath();g.arc(0,1.4+pump,1.35,0,TAU);g.fill();
+    var tg=g.createLinearGradient(-7,0,7,0);tg.addColorStop(0,'#2a2d33');tg.addColorStop(.35,'#c5cad2');tg.addColorStop(.7,'#8b9098');tg.addColorStop(1,'#23262c');
+    g.fillStyle=tg;g.fillRect(-5.4,-44,10.8,27);g.fillStyle='rgba(0,0,0,.28)';for(var r=0;r<5;r++)g.fillRect(-5.4,-40+r*4.6,10.8,1.15);
+    g.fillStyle='#d0d4dc';g.fillRect(-6,-19,12,3);g.fillStyle='#4a4e56';g.fillRect(-6,-17.4,12,1);
+    g.lineJoin='round';g.lineCap='round';g.strokeStyle='#3e444e';g.lineWidth=4.2;
+    g.beginPath();g.moveTo(6,-45);g.lineTo(13,-45);g.lineTo(13,-84);g.lineTo(-9,-84);g.lineTo(-9,-72);g.stroke();
+    g.strokeStyle='#6a717c';g.lineWidth=1.4;g.beginPath();g.moveTo(6,-45);g.lineTo(13,-45);g.lineTo(13,-84);g.lineTo(-9,-84);g.lineTo(-9,-72);g.stroke();
+    function coil(cx,cy){var cg=g.createLinearGradient(cx-8,cy,cx+8,cy);cg.addColorStop(0,'#6a3310');cg.addColorStop(.4,'#e2a45a');cg.addColorStop(.7,'#c47a2e');cg.addColorStop(1,'#5a2a0c');
+      g.fillStyle=cg;g.beginPath();g.ellipse(cx,cy,7.4,7.8,0,0,TAU);g.fill();g.strokeStyle='rgba(90,40,10,.55)';g.lineWidth=.8;
+      for(var c=-3;c<=3;c++){g.beginPath();g.ellipse(cx,cy+c*1.7,6.6,2.1,0,0,TAU);g.stroke()}g.fillStyle='#3a3e46';g.beginPath();g.arc(cx,cy,1.6,0,TAU);g.fill()}
+    coil(1.5,-54);coil(1.5,-70);
+    var ag=g.createLinearGradient(0,-90,0,-80);ag.addColorStop(0,'#e6e9ef');ag.addColorStop(1,'#8a909a');
+    g.fillStyle=ag;g.fillRect(-11,-88,22,5.5);g.fillStyle='#5a6068';g.fillRect(-2,-91,4,4);
+    g.fillStyle='#c8ccd4';g.beginPath();g.arc(0,-90,2.3,0,TAU);g.fill();
+    g.fillStyle='#9aa0a8';g.fillRect(11,-50,3.2,8);
+    g.restore()}}}};
+
 /* =====================  LAB ENGINE  ===================== */
 var LIST=[
- ['New',['saber','seeds','steam','paws']],
+ ['New',['tattoo','saber','seeds','steam','paws']],
  ['Midnight Skyline',['comet','magnetic','electric','pixel','satellites']],
  ['Aurora Lounge',['orb','sparkles','constellation','ink','fireflies']],
  ['Sunny Side',['emoji','bubbles','confetti','ripple','rainbow']],
