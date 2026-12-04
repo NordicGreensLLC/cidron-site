@@ -1,5 +1,6 @@
 /* Cidron Mouse Lab: every Cidron cursor effect on one page, with a picker.
-   Standalone file. The existing effects are copied unchanged from fx.js (fx.js itself is not loaded or modified). */
+   Standalone file. The existing effects are copied unchanged from fx.js (fx.js itself is not loaded or modified).
+   Backgrounds live in mouse-lab-bg.js (loaded first); this file holds the picker (Mouse / Backgrounds tabs) and the shareable URL state. */
 (function(){
 'use strict';
 var body=document.body,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -301,22 +302,42 @@ var LIST=[
  ['Lantern Parade',['snow','starshower','holly','peppermint']],
  ['Calm',['calm']]];
 var ORDER=[];LIST.forEach(function(gp){gp[1].forEach(function(n){if(TR[n])ORDER.push(n)})});
+/* backgrounds, grouped by the showcase page they come from */
+var BLIST=[
+ ['Basics',['plain','night']],
+ ['Midnight Skyline',['skyline','neongrid']],
+ ['Aurora Lounge',['aurora','starfield']],
+ ['Sunny Side',['clouds','waves']],
+ ['Summit Club',['mountains','tiles']],
+ ['Lantern Parade',['lanterns','candy']],
+ ['Home page',['snow']]];
 
 var bgC=document.getElementById('lab-bg'),fxC=document.getElementById('fx');if(!bgC||!fxC)return;
 var gb=bgC.getContext('2d'),gT=fxC.getContext('2d'),DPR=Math.min(window.devicePixelRatio||1,2),BDPR=Math.min(DPR,1.25);
 var stars=[],blobs=[{x:.2,y:.3,r:.7,c:'#16306e',a:.55,s:.021,p:0},{x:.8,y:.6,r:.6,c:'#0d4a5e',a:.42,s:.017,p:2},{x:.5,y:.9,r:.65,c:'#34206a',a:.42,s:.013,p:4}];
 function seedStars(){stars=[];var n=Math.round(Math.min(220,TW*TH/7000));for(var i=0;i<n;i++)stars.push({x:R(),y:R(),z:rr(.2,1),p:rr(0,TAU),f:rr(.3,1.1)})}
+/* backgrounds: Plain, Night Sky (this page's original sky) and the engine ones from mouse-lab-bg.js */
+var LB=window.CidronLabBG||{BG:{},getS:function(){return 1},setS:function(){}},BGL={},bgName='',bgDef=null,bgInst=null,bgW=0,bgH=0,qf=0,qsl=0;
+BGL.plain={label:'Plain',kind:'plain'};BGL.night={label:'Night Sky',kind:'night'};
+Object.keys(LB.BG).forEach(function(k){BGL[k]={label:LB.BG[k].label,kind:'eng',def:LB.BG[k]}});
+function bgScale(){return bgDef&&bgDef.def&&bgDef.def.hi?Math.min(DPR,1.5):LB.getS()}
+function sizeBG(force){var eng=bgDef&&bgDef.kind==='eng';
+  if(eng){var nw=innerWidth,nh=Math.max(bgC.clientHeight||innerHeight,innerHeight);if(!force&&nw===bgW&&Math.abs(nh-bgH)<140)return;
+    var sc=bgScale();bgW=nw;bgH=nh;bgC.width=Math.round(nw*sc);bgC.height=Math.round(nh*sc);gb.setTransform(sc,0,0,sc,0,0);bgInst.resize(nw,nh)}
+  else{bgC.width=Math.round(TW*BDPR);bgC.height=Math.round(TH*BDPR);gb.setTransform(BDPR,0,0,BDPR,0,0)}
+  drawBG(reduce?(eng?6:0):(performance.now()-now0)/1000)}
 function resize(){TW=innerWidth;TH=innerHeight;
   fxC.width=Math.round(TW*DPR);fxC.height=Math.round(TH*DPR);gT.setTransform(DPR,0,0,DPR,0,0);
-  bgC.width=Math.round(TW*BDPR);bgC.height=Math.round(TH*BDPR);gb.setTransform(BDPR,0,0,BDPR,0,0);
-  if(!stars.length||Math.abs(stars._a-TW*TH)>TW*TH*.3){seedStars();stars._a=TW*TH}drawBG(reduce?0:(performance.now()/1000))}
-function drawBG(t){var g=gb,W=TW,H=TH,sy=window.scrollY||0;g.fillStyle='#05060f';g.fillRect(0,0,W,H);
+  if(!stars.length||Math.abs(stars._a-TW*TH)>TW*TH*.3){seedStars();stars._a=TW*TH}sizeBG(false)}
+function drawBG(t){var k=bgDef&&bgDef.kind;gb.globalAlpha=1;gb.globalCompositeOperation='source-over';
+  if(k==='eng')bgInst.draw(gb,bgW,bgH,t);else if(k==='plain'){gb.fillStyle='#05060f';gb.fillRect(0,0,TW,TH)}else drawNight(t)}
+function drawNight(t){var g=gb,W=TW,H=TH,sy=window.scrollY||0;g.fillStyle='#05060f';g.fillRect(0,0,W,H);
   for(var i=0;i<blobs.length;i++){var b=blobs[i],x=W*(b.x+.12*sin(t*b.s*6+b.p)),y=H*(b.y+.1*cos(t*b.s*5+b.p))-sy*.02*(i+1)%H,r=Math.max(W,H)*b.r;glow(g,x,y,r,b.c,b.a)}
   var ld=mod(t*.004,1);for(var j=0;j<stars.length;j++){var s=stars[j],x2=mod(s.x+ld*s.z*.3,1)*W,y2=mod(s.y*H-sy*s.z*.12,H),a=reduce?.55*s.z:(.25+.35*s.z)*(.65+.35*sin(t*s.f+s.p));
     g.fillStyle='rgba(220,230,255,'+a.toFixed(3)+')';var rs=s.z>.85?1.6:s.z>.5?1.1:.8;g.fillRect(x2,y2,rs,rs)}
   var vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=vg;g.fillRect(0,0,W,H)}
 var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(resize,100)},{passive:true});
-if(reduce)addEventListener('scroll',function(){drawBG(0)},{passive:true});
+if(reduce)addEventListener('scroll',function(){if(bgDef&&bgDef.kind==='night')drawBG(0)},{passive:true});
 
 /* pointer: mouse/pen via pointer events, touch via touch events so it keeps tracking while the page scrolls */
 var panel=document.getElementById('lab-panel'),lastIn=-99,touching=false,now0=performance.now();
@@ -329,23 +350,37 @@ addEventListener('touchmove',function(e){if(!touching)return;var t=e.touches[0];
 addEventListener('touchend',function(){touching=false;lastIn=(performance.now()-now0)/1000},{passive:true});
 addEventListener('touchcancel',function(){touching=false},{passive:true});
 
-/* picker */
-var cur=null,curName='',nameEl=document.getElementById('lab-name'),grid=document.getElementById('lab-list'),saberRow=document.getElementById('lab-saber'),toggle=document.getElementById('lab-toggle');
-LIST.forEach(function(gp){var names=gp[1].filter(function(n){return TR[n]});if(!names.length)return;var h=document.createElement('p');h.className='lab-grp';h.textContent=gp[0];grid.appendChild(h);
-  var wrap=document.createElement('div');wrap.className='lab-chips';names.forEach(function(n){var id='fx-'+n,lb=document.createElement('label'),ip=document.createElement('input');ip.type='radio';ip.name='lab-fx';ip.value=n;ip.id=id;
-    var sp=document.createElement('span');sp.textContent=TR[n].label.replace(' (calm mode)','');lb.appendChild(ip);lb.appendChild(sp);wrap.appendChild(lb);ip.addEventListener('change',function(){if(ip.checked)setFX(n)})});grid.appendChild(wrap)});
-function setFX(n){if(!TR[n])n=ORDER[0];curName=n;cur=TR[n].make();gT.clearRect(0,0,TW,TH);if(nameEl)nameEl.textContent=TR[n].label.replace(' (calm mode)','');
-  var ip=document.getElementById('fx-'+n);if(ip&&!ip.checked)ip.checked=true;if(saberRow)saberRow.hidden=n!=='saber';document.documentElement.dataset.fx=n}
-function step(d){var i=ORDER.indexOf(curName);setFX(ORDER[mod(i+d,ORDER.length)])}
-document.getElementById('lab-prev').addEventListener('click',function(){step(-1)});
-document.getElementById('lab-next').addEventListener('click',function(){step(1)});
+/* picker: Mouse tab + Backgrounds tab */
+var cur=null,curName='',nameEl=document.getElementById('lab-name'),kindEl=document.getElementById('lab-kind'),grid=document.getElementById('lab-list'),bggrid=document.getElementById('lab-bglist'),saberRow=document.getElementById('lab-saber'),toggle=document.getElementById('lab-toggle'),
+    tab='fx',tabs={fx:document.getElementById('tab-fx'),bg:document.getElementById('tab-bg')},panes={fx:document.getElementById('lab-pane-fx'),bg:document.getElementById('lab-pane-bg')},prevB=document.getElementById('lab-prev'),nextB=document.getElementById('lab-next');
+function fxLabel(n){return TR[n].label.replace(' (calm mode)','')}
+function chips(host,list,defs,name,idp,label,onPick){list.forEach(function(gp){var names=gp[1].filter(function(n){return defs[n]});if(!names.length)return;var h=document.createElement('p');h.className='lab-grp';h.textContent=gp[0];host.appendChild(h);
+  var wrap=document.createElement('div');wrap.className='lab-chips';names.forEach(function(n){var lb=document.createElement('label'),ip=document.createElement('input');ip.type='radio';ip.name=name;ip.value=n;ip.id=idp+n;
+    var sp=document.createElement('span');sp.textContent=label(n);lb.appendChild(ip);lb.appendChild(sp);wrap.appendChild(lb);ip.addEventListener('change',function(){if(ip.checked){onPick(n);syncURL()}})});host.appendChild(wrap)})}
+chips(grid,LIST,TR,'lab-fx','fx-',fxLabel,function(n){setFX(n)});
+chips(bggrid,BLIST,BGL,'lab-bg','bg-',function(n){return BGL[n].label},function(n){setBG(n)});
+function setFX(n){if(!TR[n])n=ORDER[0];curName=n;cur=TR[n].make();gT.clearRect(0,0,TW,TH);
+  var ip=document.getElementById('fx-'+n);if(ip&&!ip.checked)ip.checked=true;if(saberRow)saberRow.hidden=n!=='saber';document.documentElement.dataset.fx=n;refreshBar()}
+function setBG(n){if(!BGL[n])n='night';var d=BGL[n];bgName=n;bgDef=d;bgInst=d.kind==='eng'?d.def.make():null;qf=0;qsl=0;
+  var ip=document.getElementById('bg-'+n);if(ip&&!ip.checked)ip.checked=true;document.documentElement.dataset.bg=n;
+  sizeBG(true);if(!reduce){bgC.classList.remove('swap');void bgC.offsetWidth;bgC.classList.add('swap')}refreshBar()}
+function refreshBar(){var f=tab==='fx';if(kindEl)kindEl.textContent=f?'Mouse':'Background';if(nameEl&&curName&&bgName)nameEl.textContent=f?fxLabel(curName):BGL[bgName].label;
+  prevB.setAttribute('aria-label',f?'Previous effect':'Previous background');nextB.setAttribute('aria-label',f?'Next effect':'Next background')}
+function setTab(t,focus){tab=t;['fx','bg'].forEach(function(k){var on=k===t;tabs[k].setAttribute('aria-selected',String(on));tabs[k].tabIndex=on?0:-1;panes[k].hidden=!on});if(focus)tabs[t].focus();refreshBar()}
+tabs.fx.addEventListener('click',function(){setTab('fx')});tabs.bg.addEventListener('click',function(){setTab('bg')});
+[tabs.fx,tabs.bg].forEach(function(b){b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='Home'||e.key==='End'){e.preventDefault();setTab(e.key==='ArrowLeft'||e.key==='Home'?'fx':'bg',true)}})});
+/* share link: ?fx=...&bg=... (plus &saber=... for the lightsaber) so any combo can be shared; old ?fx= links still work */
+function syncURL(){try{var q=new URLSearchParams(location.search);q.set('fx',curName);q.set('bg',bgName);if(curName==='saber')q.set('saber',saberCol);else q.delete('saber');history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash)}catch(e){}}
+function step(d){if(tab==='fx'){var i=ORDER.indexOf(curName);setFX(ORDER[mod(i+d,ORDER.length)])}else{var bo=[];BLIST.forEach(function(g){g[1].forEach(function(n){if(BGL[n])bo.push(n)})});setBG(bo[mod(bo.indexOf(bgName)+d,bo.length)])}syncURL()}
+prevB.addEventListener('click',function(){step(-1)});
+nextB.addEventListener('click',function(){step(1)});
 toggle.addEventListener('click',function(){var o=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(o));panel.classList.toggle('open',o)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus()}});
-Array.prototype.forEach.call(document.querySelectorAll('input[name="lab-saber"]'),function(ip){ip.addEventListener('change',function(){if(ip.checked)saberCol=ip.value})});
-var qs=location.search.match(/[?&]fx=([a-z]+)/),qc=location.search.match(/[?&]saber=([a-z]+)/);
-if(qc&&SABERS[qc[1]]){saberCol=qc[1];var sc=document.querySelector('input[name="lab-saber"][value="'+qc[1]+'"]');if(sc)sc.checked=true}
+Array.prototype.forEach.call(document.querySelectorAll('input[name="lab-saber"]'),function(ip){ip.addEventListener('change',function(){if(ip.checked){saberCol=ip.value;syncURL()}})});
+var uq=new URLSearchParams(location.search),qs=[0,uq.get('fx')],qc=[0,uq.get('saber')],qb=uq.get('bg');
+if(qc[1]&&SABERS[qc[1]]){saberCol=qc[1];var sc=document.querySelector('input[name="lab-saber"][value="'+qc[1]+'"]');if(sc)sc.checked=true}
 
-resize();setFX(qs&&TR[qs[1]]?qs[1]:(reduce?'calm':'saber'));
+resize();setBG(qb&&BGL[qb]?qb:'night');setFX(qs[1]&&TR[qs[1]]?qs[1]:(reduce?'calm':'saber'));setTab('fx');
 
 /* loop, paused while the tab is hidden */
 var raf=0,last=0;
@@ -354,7 +389,8 @@ function frame(now){raf=requestAnimationFrame(frame);var dt=Math.min(.05,(now-la
   if(idle&&!reduce){var ax=TW*.5+cos(t*.55)*TW*.3,ay=TH*.5+sin(t*.83)*TH*.24+sin(t*2.1)*TH*.04;if(P.x<-100){P.x=ax;P.y=ay}else{var k=1-Math.exp(-dt*3.2);P.x+=(ax-P.x)*k;P.y+=(ay-P.y)*k}}
   else if(P.ready){if(P.x<-100){P.x=P.tx;P.y=P.ty}else{var k2=1-Math.exp(-dt*45);P.x+=(P.tx-P.x)*k2;P.y+=(P.ty-P.y)*k2}}
   P.dx=P.x>-100&&ox>-100?P.x-ox:0;P.dy=P.x>-100&&ox>-100?P.y-oy:0;P.d=hyp(P.dx,P.dy);P.sp+=((P.d/dt)-P.sp)*Math.min(1,dt*8);
-  if(!reduce)drawBG(t);
+  if(!reduce&&bgDef.kind!=='plain'){drawBG(t);
+    if(bgDef.kind==='eng'){qf++;if(qf>60&&qf<=150)qsl+=dt;else if(qf===151&&qsl/90>.027&&LB.getS()>.7&&!bgDef.def.hi){LB.setS(.7);sizeBG(true)}}}
   gT.clearRect(0,0,TW,TH);
   if(P.x>-100&&cur){gT.save();gT.globalCompositeOperation='source-over';gT.globalAlpha=1;gT.lineCap='butt';cur.draw(gT,dt,t);gT.restore()}
   P.hit=0}

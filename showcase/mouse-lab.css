@@ -54,3 +54,30 @@ legend{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#b9b
 /* hide the OS cursor for Tattoo Gun; keep a pointer on the picker so it stays usable */
 html[data-fx=tattoo],html[data-fx=tattoo] body{cursor:none}
 html[data-fx=tattoo] .lab-panel,html[data-fx=tattoo] .lab-panel *{cursor:pointer}
+
+/* Mouse / Backgrounds tabs (tabs stay put, only the list under them scrolls) */
+.lab-panel.open .lab-drawer{display:flex;flex-direction:column;overflow:hidden}
+.lab-tabs{display:flex;gap:6px;padding:8px 0 4px;flex:none}
+.lab-panel .lab-tab{flex:1;padding:6px 10px;border-radius:999px;font-size:.8rem;font-weight:800;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);transition:background .2s,color .2s}
+.lab-panel .lab-tab:hover{background:rgba(255,255,255,.12)}
+.lab-panel .lab-tab[aria-selected="true"]{background:#22e6ff;color:#0a0d26;border-color:transparent}
+.lab-pane{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.lab-pane[hidden]{display:none}
+html[data-fx=tattoo] .lab-tab{cursor:pointer}
+/* longer names (e.g. Aurora Ribbons) must not run into the links beside them */
+.lab-cur{overflow:hidden}
+.lab-cur b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lab-cur small{white-space:nowrap}
+/* soft fade when a background is swapped */
+#lab-bg.swap{animation:labBgIn .35s ease-out}
+@keyframes labBgIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#lab-bg.swap{animation:none}.lab-tab{transition:none}}
+/* phone: names like "Aurora Ribbons" get their own row of room; links drop to a second row */
+@media (max-width:480px){
+  .lab-bar{flex-wrap:wrap;row-gap:2px}
+  .lab-bar::before{content:"";order:1;flex-basis:100%;height:0}
+  .lab-nav,.lab-btn{order:2}
+  .lab-nav{padding:4px 8px}
+  .lab-btn{margin-left:auto}
+  .lab-cur b{overflow:visible}
+}
