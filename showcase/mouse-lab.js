@@ -305,6 +305,7 @@ var ORDER=[];LIST.forEach(function(gp){gp[1].forEach(function(n){if(TR[n])ORDER.
 /* backgrounds, grouped by the showcase page they come from */
 var BLIST=[
  ['Basics',['plain','night']],
+ ['Small Business',['marble','steam','blueprint','caustics','grass','bokeh','wood','embers','bubbles','paws']],
  ['Midnight Skyline',['skyline','neongrid']],
  ['Aurora Lounge',['aurora','starfield']],
  ['Sunny Side',['clouds','waves']],
@@ -317,10 +318,10 @@ var gb=bgC.getContext('2d'),gT=fxC.getContext('2d'),DPR=Math.min(window.devicePi
 var stars=[],blobs=[{x:.2,y:.3,r:.7,c:'#16306e',a:.55,s:.021,p:0},{x:.8,y:.6,r:.6,c:'#0d4a5e',a:.42,s:.017,p:2},{x:.5,y:.9,r:.65,c:'#34206a',a:.42,s:.013,p:4}];
 function seedStars(){stars=[];var n=Math.round(Math.min(220,TW*TH/7000));for(var i=0;i<n;i++)stars.push({x:R(),y:R(),z:rr(.2,1),p:rr(0,TAU),f:rr(.3,1.1)})}
 /* backgrounds: Plain, Night Sky (this page's original sky) and the engine ones from mouse-lab-bg.js */
-var LB=window.CidronLabBG||{BG:{},getS:function(){return 1},setS:function(){}},BGL={},bgName='',bgDef=null,bgInst=null,bgW=0,bgH=0,qf=0,qsl=0;
+var LB=window.CidronLabBG||{BG:{},getS:function(){return 1},setS:function(){}},BGL={},bgName='',bgDef=null,bgInst=null,bgW=0,bgH=0,qf=0,qsl=0,hiQ=1;LB.P=P;
 BGL.plain={label:'Plain',kind:'plain'};BGL.night={label:'Night Sky',kind:'night'};
-Object.keys(LB.BG).forEach(function(k){BGL[k]={label:LB.BG[k].label,kind:'eng',def:LB.BG[k]}});
-function bgScale(){return bgDef&&bgDef.def&&bgDef.def.hi?Math.min(DPR,1.5):LB.getS()}
+Object.keys(LB.BG).forEach(function(k){BGL[k]={label:LB.BG[k].label,hint:LB.BG[k].hint,kind:'eng',def:LB.BG[k]}});
+function bgScale(){return bgDef&&bgDef.def&&bgDef.def.hi?Math.min(DPR,1.5)*hiQ:LB.getS()}
 function sizeBG(force){var eng=bgDef&&bgDef.kind==='eng';
   if(eng){var nw=innerWidth,nh=Math.max(bgC.clientHeight||innerHeight,innerHeight);if(!force&&nw===bgW&&Math.abs(nh-bgH)<140)return;
     var sc=bgScale();bgW=nw;bgH=nh;bgC.width=Math.round(nw*sc);bgC.height=Math.round(nh*sc);gb.setTransform(sc,0,0,sc,0,0);bgInst.resize(nw,nh)}
@@ -356,7 +357,7 @@ var cur=null,curName='',nameEl=document.getElementById('lab-name'),kindEl=docume
 function fxLabel(n){return TR[n].label.replace(' (calm mode)','')}
 function chips(host,list,defs,name,idp,label,onPick){list.forEach(function(gp){var names=gp[1].filter(function(n){return defs[n]});if(!names.length)return;var h=document.createElement('p');h.className='lab-grp';h.textContent=gp[0];host.appendChild(h);
   var wrap=document.createElement('div');wrap.className='lab-chips';names.forEach(function(n){var lb=document.createElement('label'),ip=document.createElement('input');ip.type='radio';ip.name=name;ip.value=n;ip.id=idp+n;
-    var sp=document.createElement('span');sp.textContent=label(n);lb.appendChild(ip);lb.appendChild(sp);wrap.appendChild(lb);ip.addEventListener('change',function(){if(ip.checked){onPick(n);syncURL()}})});host.appendChild(wrap)})}
+    var sp=document.createElement('span');sp.textContent=label(n);if(defs[n]&&defs[n].hint)lb.title=defs[n].hint;lb.appendChild(ip);lb.appendChild(sp);wrap.appendChild(lb);ip.addEventListener('change',function(){if(ip.checked){onPick(n);syncURL()}})});host.appendChild(wrap)})}
 chips(grid,LIST,TR,'lab-fx','fx-',fxLabel,function(n){setFX(n)});
 chips(bggrid,BLIST,BGL,'lab-bg','bg-',function(n){return BGL[n].label},function(n){setBG(n)});
 function setFX(n){if(!TR[n])n=ORDER[0];curName=n;cur=TR[n].make();gT.clearRect(0,0,TW,TH);
@@ -390,7 +391,7 @@ function frame(now){raf=requestAnimationFrame(frame);var dt=Math.min(.05,(now-la
   else if(P.ready){if(P.x<-100){P.x=P.tx;P.y=P.ty}else{var k2=1-Math.exp(-dt*45);P.x+=(P.tx-P.x)*k2;P.y+=(P.ty-P.y)*k2}}
   P.dx=P.x>-100&&ox>-100?P.x-ox:0;P.dy=P.x>-100&&ox>-100?P.y-oy:0;P.d=hyp(P.dx,P.dy);P.sp+=((P.d/dt)-P.sp)*Math.min(1,dt*8);
   if(!reduce&&bgDef.kind!=='plain'){drawBG(t);
-    if(bgDef.kind==='eng'){qf++;if(qf>60&&qf<=150)qsl+=dt;else if(qf===151&&qsl/90>.027&&LB.getS()>.7&&!bgDef.def.hi){LB.setS(.7);sizeBG(true)}}}
+    if(bgDef.kind==='eng'){qf++;if(qf>60&&qf<=150)qsl+=dt;else if(qf===151&&qsl/90>.027&&(bgDef.def.hi?hiQ>.7:LB.getS()>.7)){if(bgDef.def.hi)hiQ=.7;else LB.setS(.7);sizeBG(true)}}}
   gT.clearRect(0,0,TW,TH);
   if(P.x>-100&&cur){gT.save();gT.globalCompositeOperation='source-over';gT.globalAlpha=1;gT.lineCap='butt';cur.draw(gT,dt,t);gT.restore()}
   P.hit=0}
