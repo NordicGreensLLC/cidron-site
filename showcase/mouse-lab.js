@@ -292,8 +292,13 @@ TR.tattoo={label:'Tattoo Gun',make:function(){
     g.fillStyle='#9aa0a8';g.fillRect(11,-50,3.2,8);
     g.restore()}}}};
 
+/* Gaming cursors live in mouse-lab-gamefx.js (loaded first); install them here so they share the pointer + idle autopilot */
+var GFX=window.CidronLabFX;if(GFX){var gapi={P:P,idle:function(t){return !touching&&(t-lastIn>3||!P.ready)}};
+  Object.keys(GFX).forEach(function(k){var d=GFX[k];TR[k]={label:d.label,hint:d.hint,make:function(){return d.make(gapi)}}})}
+
 /* =====================  LAB ENGINE  ===================== */
 var LIST=[
+ ['Gaming',['chomper','blaster','disc','combopad','blade']],
  ['New',['tattoo','saber','seeds','steam','paws']],
  ['Midnight Skyline',['comet','magnetic','electric','pixel','satellites']],
  ['Aurora Lounge',['orb','sparkles','constellation','ink','fireflies']],
@@ -305,6 +310,7 @@ var ORDER=[];LIST.forEach(function(gp){gp[1].forEach(function(n){if(TR[n])ORDER.
 /* backgrounds, grouped by the showcase page they come from */
 var BLIST=[
  ['Basics',['plain','night']],
+ ['Gaming',['blockdrop','plains','gamestore']],
  ['Small Business',['marble','steam','blueprint','caustics','grass','bokeh','wood','embers','bubbles','paws']],
  ['Midnight Skyline',['skyline','neongrid']],
  ['Aurora Lounge',['aurora','starfield']],
@@ -321,6 +327,8 @@ function seedStars(){stars=[];var n=Math.round(Math.min(220,TW*TH/7000));for(var
 var LB=window.CidronLabBG||{BG:{},getS:function(){return 1},setS:function(){}},BGL={},bgName='',bgDef=null,bgInst=null,bgW=0,bgH=0,qf=0,qsl=0,hiQ=1;LB.P=P;
 BGL.plain={label:'Plain',kind:'plain'};BGL.night={label:'Night Sky',kind:'night'};
 Object.keys(LB.BG).forEach(function(k){BGL[k]={label:LB.BG[k].label,hint:LB.BG[k].hint,kind:'eng',def:LB.BG[k]}});
+/* art-based backgrounds call this when an image finishes loading, so the first frame (and the reduced-motion still) fills in */
+LB.redraw=function(){if(bgDef&&bgDef.kind==='eng')drawBG(reduce?6:(performance.now()-now0)/1000)};
 function bgScale(){return bgDef&&bgDef.def&&bgDef.def.hi?Math.min(DPR,1.5)*hiQ:LB.getS()}
 function sizeBG(force){var eng=bgDef&&bgDef.kind==='eng';
   if(eng){var nw=innerWidth,nh=Math.max(bgC.clientHeight||innerHeight,innerHeight);if(!force&&nw===bgW&&Math.abs(nh-bgH)<140)return;
