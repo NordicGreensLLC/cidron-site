@@ -42,44 +42,52 @@
     const kraftRight = root.querySelector(".msw-kraft-half--right");
     const startBtn = root.querySelector("[data-msw-start]");
 
-    if (!track || !stage || !camera || !street || bays.length < 5) return;
+    if (!track || !stage || !camera || !street || bays.length < 6) return;
 
     const STOPS = [
       {
+        name: "Nordic Greens",
+        step: "Stop 1 of 6",
+        hook: "Fresh microgreens and weekly doorstep delivery around Quakertown, PA.",
+        url: "https://nordicgreensllc.com/",
+        ctaLabel: "Visit live site ↗",
+        jumpP: 0.16
+      },
+      {
         name: "Valley Gap Services",
-        step: "Stop 1 of 5",
+        step: "Stop 2 of 6",
         hook: "Waving grass & a cursor-driven mower that cuts stripes as you browse.",
         url: "https://valleygapservices.com",
         ctaLabel: "Visit live site ↗",
-        jumpP: 0.135
+        jumpP: 0.312
       },
       {
         name: "The Makery",
-        step: "Stop 2 of 5",
+        step: "Stop 3 of 6",
         hook: "Seven hand-styled capybaras, a rainbow ribbon, and a hide-and-seek reward.",
         url: "https://www.themakery.store",
         ctaLabel: "Visit live site ↗",
-        jumpP: 0.315
+        jumpP: 0.462
       },
       {
         name: "Nordic OCD",
-        step: "Stop 3 of 5",
+        step: "Stop 4 of 6",
         hook: "Scroll-powered wash bay that rinses a dirty car clean in real time.",
         url: "https://nordic-ocd.onrender.com",
         ctaLabel: "Visit live site ↗",
-        jumpP: 0.495
+        jumpP: 0.612
       },
       {
         name: "Nordic Prints",
-        step: "Stop 4 of 5",
+        step: "Stop 5 of 6",
         hook: "Sleek dark-navy workshop built to show off large-format prints.",
         url: "https://nordic-prints.onrender.com",
         ctaLabel: "Visit live site ↗",
-        jumpP: 0.675
+        jumpP: 0.762
       },
       {
         name: "Your Business Here",
-        step: "Stop 5 of 5",
+        step: "Stop 6 of 6",
         hook: "This storefront is open — let's put your business on Main Street.",
         url: "mailto:CidronDesigns@gmail.com?subject=Put%20my%20business%20on%20Main%20Street",
         ctaLabel: "Email Cidron →",
@@ -87,7 +95,7 @@
       }
     ];
 
-    const siteEntries = bays.slice(0, 4).map((bay) => {
+    const siteEntries = bays.slice(0, 5).map((bay) => {
       const win = bay.querySelector(".msw-window");
       const img = bay.querySelector(".msw-site-img");
       return { bay, win, img, maxScroll: 0 };
@@ -226,24 +234,28 @@
         }
       }
 
-      // 3. Street horizontal camera position (bayIndex 0..4), zoom (0..1), scrub per stop, kraft peel
+      // 3. Street horizontal camera position (bayIndex 0..5), zoom (0..1), scrub per stop, kraft peel
+      // Timeline: hero 0-0.08, five client stops 0.08-0.83 (0.15 each), final CTA stop 0.83-1.00
+      const N = 5; // client storefronts before the final "Your Business Here" stop
+      const CLIENT_START = 0.08;
+      const CLIENT_END = 0.83;
+      const SPAN = (CLIENT_END - CLIENT_START) / N;
       let bayPos = 0;
       let zoomAmt = 0;
       let stopIdx = 0;
       let showCaption = false;
       let kraftPeel = 0;
 
-      // Reset all site scrubs
-      const scrubs = [0, 0, 0, 0];
+      const scrubs = [0, 0, 0, 0, 0];
 
-      if (p < 0.08) {
+      if (p < CLIENT_START) {
         bayPos = 0;
         zoomAmt = 0;
         stopIdx = 0;
         showCaption = false;
-      } else if (p < 0.80) {
-        const local = (p - 0.08) / 0.18;
-        const i = Math.min(3, Math.floor(local));
+      } else if (p < CLIENT_END) {
+        const local = (p - CLIENT_START) / SPAN;
+        const i = Math.min(N - 1, Math.floor(local));
         const t = local - i; // 0..1 within stop i
         stopIdx = i;
 
@@ -266,7 +278,7 @@
             scrubs[0] = 1;
           }
         } else {
-          // Stops 2..4: walk from bay i-1 to bay i, zoom in, scrub, zoom out
+          // Stops 2..5: walk from bay i-1 to bay i, zoom in, scrub, zoom out
           if (t < 0.16) {
             bayPos = (i - 1) + easeInOutCubic(t / 0.16);
             zoomAmt = 0;
@@ -285,23 +297,22 @@
             scrubs[i] = 1;
           }
         }
-        // Keep earlier stops at bottom of their scroll when passed
         for (let k = 0; k < i; k++) scrubs[k] = 1;
       } else {
-        // Stop 5: Your Business Here (0.80 -> 1.00)
-        stopIdx = 4;
-        for (let k = 0; k < 4; k++) scrubs[k] = 1;
-        const t = (p - 0.80) / 0.20;
+        // Stop 6: Your Business Here (0.83 -> 1.00)
+        stopIdx = N;
+        for (let k = 0; k < N; k++) scrubs[k] = 1;
+        const t = (p - CLIENT_END) / (1 - CLIENT_END);
         if (t < 0.24) {
-          bayPos = 3 + easeInOutCubic(t / 0.24);
+          bayPos = (N - 1) + easeInOutCubic(t / 0.24);
           zoomAmt = 0;
           kraftPeel = 0;
         } else if (t < 0.50) {
-          bayPos = 4;
+          bayPos = N;
           zoomAmt = easeInOutCubic((t - 0.24) / 0.26);
           kraftPeel = 0;
         } else {
-          bayPos = 4;
+          bayPos = N;
           zoomAmt = 1;
           kraftPeel = easeInOutCubic((t - 0.50) / 0.42);
           showCaption = true;

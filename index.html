@@ -128,7 +128,7 @@
             <div class="msw-hero-content">
               <div class="msw-kicker">Cidron Portfolio Tour · Bucks County, PA</div>
               <h1 class="msw-hero-title">Walk down our Main Street.</h1>
-              <p class="msw-hero-sub">Scroll to peek inside four local businesses we built — and see what's possible for yours.</p>
+              <p class="msw-hero-sub">Scroll to peek inside five local businesses we built — and see what's possible for yours.</p>
               <button type="button" class="msw-hero-cue" data-msw-start>
                 <span>Start the stroll</span>
                 <span class="msw-hero-arrow" aria-hidden="true">↓</span>
@@ -138,8 +138,8 @@
 
           <!-- Floating Story Caption (visible while zoomed inside a window) -->
           <div class="msw-caption-bar" aria-live="polite">
-            <span class="msw-caption-step">Stop 1 of 5</span>
-            <span class="msw-caption-text">Valley Gap Services · Waving grass &amp; a cursor-driven mower that cuts stripes as you browse.</span>
+            <span class="msw-caption-step">Stop 1 of 6</span>
+            <span class="msw-caption-text">Nordic Greens · Fresh microgreens and weekly doorstep delivery around Quakertown, PA.</span>
           </div>
 
           <!-- Layer 2: Continuous Sunlit Brick Main Street Track -->
@@ -147,11 +147,32 @@
             <div class="msw-street">
               <div class="msw-cornice" aria-hidden="true"></div>
 
-              <!-- Stop 1: Valley Gap Services -->
-              <article class="msw-bay msw-bay--valley" aria-label="Stop 1: Valley Gap Services">
+              <!-- Stop 1: Nordic Greens -->
+              <article class="msw-bay msw-bay--greens" aria-label="Stop 1: Nordic Greens">
                 <div class="msw-storefront">
                   <div class="msw-sign-row">
                     <span class="msw-address">101</span>
+                    <div class="msw-signboard">
+                      <span class="msw-sign-name">Nordic Greens</span>
+                      <span class="msw-sign-trade">Microgreens &amp; Delivery</span>
+                    </div>
+                  </div>
+                  <div class="msw-awning" aria-hidden="true"></div>
+                  <div class="msw-casing">
+                    <div class="msw-window">
+                      <img class="msw-site-img" src="assets/main-street/site-nordicgreens.webp" width="1280" height="2900" alt="Nordic Greens live website preview showing the doorstep market hero, how delivery works, and local vendor line-up" loading="eager" decoding="async">
+                      <div class="msw-glass-sheen" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <div class="msw-sill" aria-hidden="true"></div>
+                </div>
+              </article>
+
+              <!-- Stop 1: Valley Gap Services -->
+              <article class="msw-bay msw-bay--valley" aria-label="Stop 2: Valley Gap Services">
+                <div class="msw-storefront">
+                  <div class="msw-sign-row">
+                    <span class="msw-address">103</span>
                     <div class="msw-signboard">
                       <span class="msw-sign-name">Valley Gap Services</span>
                       <span class="msw-sign-trade">Lawn &amp; Property</span>
@@ -169,10 +190,10 @@
               </article>
 
               <!-- Stop 2: The Makery -->
-              <article class="msw-bay msw-bay--makery" aria-label="Stop 2: The Makery">
+              <article class="msw-bay msw-bay--makery" aria-label="Stop 3: The Makery">
                 <div class="msw-storefront">
                   <div class="msw-sign-row">
-                    <span class="msw-address">103</span>
+                    <span class="msw-address">105</span>
                     <div class="msw-signboard">
                       <span class="msw-sign-name">The Makery</span>
                       <span class="msw-sign-trade">Handmade Crochet</span>
@@ -190,10 +211,10 @@
               </article>
 
               <!-- Stop 3: Nordic OCD -->
-              <article class="msw-bay msw-bay--ocd" aria-label="Stop 3: Nordic OCD">
+              <article class="msw-bay msw-bay--ocd" aria-label="Stop 4: Nordic OCD">
                 <div class="msw-storefront">
                   <div class="msw-sign-row">
-                    <span class="msw-address">105</span>
+                    <span class="msw-address">107</span>
                     <div class="msw-signboard">
                       <span class="msw-sign-name">Nordic OCD</span>
                       <span class="msw-sign-trade">Auto Detailing</span>
@@ -211,10 +232,10 @@
               </article>
 
               <!-- Stop 4: Nordic Prints -->
-              <article class="msw-bay msw-bay--prints" aria-label="Stop 4: Nordic Prints">
+              <article class="msw-bay msw-bay--prints" aria-label="Stop 5: Nordic Prints">
                 <div class="msw-storefront">
                   <div class="msw-sign-row">
-                    <span class="msw-address">107</span>
+                    <span class="msw-address">109</span>
                     <div class="msw-signboard">
                       <span class="msw-sign-name">Nordic Prints</span>
                       <span class="msw-sign-trade">3D Printing</span>
@@ -232,10 +253,10 @@
               </article>
 
               <!-- Stop 5: Your Business Here (Kraft Paper Peel -> Cidron CTA) -->
-              <article class="msw-bay msw-bay--yours" aria-label="Stop 5: Your Business Here">
+              <article class="msw-bay msw-bay--yours" aria-label="Stop 6: Your Business Here">
                 <div class="msw-storefront">
                   <div class="msw-sign-row">
-                    <span class="msw-address">109</span>
+                    <span class="msw-address">111</span>
                     <div class="msw-signboard">
                       <span class="msw-sign-name">Your Business Here</span>
                       <span class="msw-sign-trade">Now Available</span>
@@ -293,14 +314,15 @@
             </div>
             <div class="msw-hud" role="navigation" aria-label="Main Street stops">
               <div class="msw-pills">
-                <button type="button" class="msw-pill is-active" data-msw-jump="0" aria-current="step">Valley Gap</button>
-                <button type="button" class="msw-pill" data-msw-jump="1" aria-current="false">The Makery</button>
-                <button type="button" class="msw-pill" data-msw-jump="2" aria-current="false">Nordic OCD</button>
-                <button type="button" class="msw-pill" data-msw-jump="3" aria-current="false">Nordic Prints</button>
-                <button type="button" class="msw-pill" data-msw-jump="4" aria-current="false">Your Spot</button>
+                <button type="button" class="msw-pill is-active" data-msw-jump="0" aria-current="step">Nordic Greens</button>
+                <button type="button" class="msw-pill" data-msw-jump="1" aria-current="false">Valley Gap</button>
+                <button type="button" class="msw-pill" data-msw-jump="2" aria-current="false">The Makery</button>
+                <button type="button" class="msw-pill" data-msw-jump="3" aria-current="false">Nordic OCD</button>
+                <button type="button" class="msw-pill" data-msw-jump="4" aria-current="false">Nordic Prints</button>
+                <button type="button" class="msw-pill" data-msw-jump="5" aria-current="false">Your Spot</button>
               </div>
               <div class="msw-hud-actions">
-                <a class="msw-hud-btn msw-hud-btn--live" data-msw-live href="https://valleygapservices.com" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                <a class="msw-hud-btn msw-hud-btn--live" data-msw-live href="https://nordicgreensllc.com/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
                 <a class="msw-hud-btn msw-hud-btn--back" data-msw-skip href="#pricing">Skip tour</a>
               </div>
             </div>
@@ -312,109 +334,133 @@
   </main>
 
 <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="pr-ribbon" aria-hidden="true"></div>
   <div class="pr-head reveal">
     <p class="pr-kicker">Services &amp; pricing</p>
-    <h2 id="pricing-title">What Cidron does, and what it costs</h2>
-    <p class="pr-lead">Clear prices up front for websites, upkeep, branding, social media, and marketing. Every website build comes with SEO &amp; AEO optimizations and the works.</p>
+    <h2 id="pricing-title">Big-brand polish for small businesses, with prices you can see up front.</h2>
+    <p class="pr-lead">From a $10 sticker design to a full website that books appointments, here's everything Cidron offers, lined up from smallest price to biggest.</p>
   </div>
 
-  <div class="pr-group reveal">
-    <div class="pr-group-head">
-      <h3>Website build</h3>
-      <span class="pr-badge">SEO &amp; AEO optimizations included on every build</span>
-    </div>
-    <div class="pr-grid pr-grid-3">
-      <article class="pr-card">
-        <h4>Landing Page</h4>
-        <p class="pr-price">$350</p>
-        <p>One focused page that tells people what you do and how to reach you.</p>
-        <p class="pr-incl">Includes SEO &amp; AEO optimizations and the works.</p>
-      </article>
-      <article class="pr-card">
-        <h4>Sales Website</h4>
-        <p class="pr-price">$500</p>
-        <p>A multi-section site built to turn visitors into customers.</p>
-        <p class="pr-incl">Includes SEO &amp; AEO optimizations and the works.</p>
-      </article>
-      <article class="pr-card">
-        <h4>Sales &amp; Scheduling Website</h4>
-        <p class="pr-price">$650</p>
-        <p>Everything in the sales website, plus online scheduling so customers can book with you.</p>
-        <p class="pr-incl">Includes SEO &amp; AEO optimizations and the works.</p>
-      </article>
-    </div>
-  </div>
-
-  <div class="pr-group reveal">
-    <div class="pr-group-head"><h3>Webpage maintenance</h3></div>
-    <div class="pr-grid pr-grid-2">
-      <article class="pr-card">
-        <h4>Monthly or yearly</h4>
-        <p class="pr-price">$35<span>/month</span> <em>or</em> $380<span>/year</span></p>
-        <p>Comes with monthly overhauls for seasonal changes, edits for events, and more.</p>
-      </article>
-    </div>
-  </div>
-
-  <div class="pr-group reveal">
+  <div class="pr-group pr-cat-brand reveal">
     <div class="pr-group-head">
       <h3>Branding</h3>
-      <span class="pr-badge pr-badge-alt">AI is NOT used for graphic design</span>
+      <span class="pr-badge">100% human-designed · No AI in our graphic design</span>
     </div>
+    <p class="pr-group-sub">Logos, cards, and stickers designed by a real person, so your business looks like you.</p>
     <div class="pr-grid pr-grid-4">
-      <article class="pr-card">
-        <h4>Seasonal / Logo Updates</h4>
-        <p class="pr-price">$35<span> each</span></p>
-        <p>Until you're happy.</p>
-      </article>
-      <article class="pr-card">
-        <h4>Full Setup</h4>
-        <p class="pr-price">$175</p>
-        <p>Create a logo, Facebook page, Instagram, email, Google verification, design business cards, and more upon request.</p>
-      </article>
-      <article class="pr-card">
-        <h4>Business Card Ready-to-Order File</h4>
-        <p class="pr-price">$25</p>
-        <p>A finished business card file, ready to send to the printer.</p>
-      </article>
-      <article class="pr-card">
-        <h4>Stickers Design Ready-to-Order</h4>
-        <p class="pr-price">$10</p>
-        <p>A sticker design, ready to order.</p>
-      </article>
+    <article class="pr-card">
+      <h4>Sticker Design, Ready to Print</h4>
+      <p class="pr-price">$10</p>
+      <p>A custom sticker design, finished and ready to send straight to the printer.</p>
+    </article>
+    <article class="pr-card">
+      <h4>Business Card Design, Ready to Print</h4>
+      <p class="pr-price">$25</p>
+      <p>A polished business card file, print-ready and good to go.</p>
+    </article>
+    <article class="pr-card">
+      <h4>Seasonal &amp; Logo Refreshes</h4>
+      <p class="pr-price">$35<span> each</span></p>
+      <p>Freshen up your logo for the season or give it a new look. We keep revising until you love it.</p>
+    </article>
+    <article class="pr-card pr-card--feature">
+      <span class="pr-flag">Full setup</span>
+      <h4>Complete Brand Launch Kit</h4>
+      <p class="pr-price">$175</p>
+      <p>Everything you need to look official from day one:</p>
+      <ul class="pr-list">
+        <li>A custom logo</li>
+        <li>Facebook and Instagram business pages</li>
+        <li>A business email</li>
+        <li>Google Business verification</li>
+        <li>Business card design, ready to print</li>
+        <li>More on request</li>
+      </ul>
+    </article>
     </div>
     <p class="pr-more"><a href="branding.html">More about branding →</a></p>
   </div>
 
-  <div class="pr-group reveal">
-    <div class="pr-group-head"><h3>Social media management</h3></div>
+  <div class="pr-group pr-cat-social reveal">
+    <div class="pr-group-head">
+      <h3>Social media management</h3>
+    </div>
+    <p class="pr-group-sub">Stay active online without it eating your week.</p>
     <div class="pr-grid pr-grid-2">
-      <article class="pr-card">
-        <h4>Weekly Posting Schedule</h4>
-        <p class="pr-price">$10<span>/week</span></p>
-        <p>We give you a weekly schedule with instructions for posting to take out the guesswork.</p>
-      </article>
-      <article class="pr-card">
-        <h4>Social Media Scheduling</h4>
-        <p class="pr-price">$45<span>/week</span></p>
-        <p>You message us with pictures, videos, and information daily, and we compile, edit, and post it all to keep your audience engaged and informed.</p>
-        <p>We can also do all posting once per month if you feed us content, and we rotate and recirculate information with new context.</p>
-      </article>
+    <article class="pr-card">
+      <h4>Weekly Posting Playbook</h4>
+      <p class="pr-price">$10<span>/week</span></p>
+      <p>A weekly posting schedule made for your business, with simple step-by-step instructions, so you always know what to post and when.</p>
+    </article>
+    <article class="pr-card pr-card--feature">
+      <span class="pr-flag">Done for you</span>
+      <h4>Hands-Free Social Scheduling</h4>
+      <p class="pr-price">$45<span>/week</span></p>
+      <p>Send us your photos, videos, and updates each day. We put it all together, edit it, and post it for you, so your followers stay engaged and in the loop.</p>
+      <p>Prefer to batch it? Share your content once a month and we'll schedule it all, rotating and resharing your posts with fresh context.</p>
+    </article>
     </div>
     <p class="pr-more"><a href="social.html">More about social media management →</a></p>
   </div>
 
-  <div class="pr-group reveal">
-    <div class="pr-group-head"><h3>Marketing consultation</h3></div>
+  <div class="pr-group pr-cat-maint reveal">
+    <div class="pr-group-head">
+      <h3>Webpage maintenance</h3>
+    </div>
+    <p class="pr-group-sub">We handle the updates so your website always looks current.</p>
     <div class="pr-grid pr-grid-2">
-      <article class="pr-card">
-        <h4>Searchability Audit &amp; Strategy</h4>
-        <p class="pr-price">$50</p>
-        <p>We audit your searchability score to see what's working and what's not, and build a clear strategy for your next move on how to be found by more people.</p>
-        <p class="pr-note"><strong>Please note:</strong> this is not a service to edit, fix, or optimize anything.</p>
-      </article>
+    <article class="pr-card pr-card--wide">
+      <h4>Care Plan for Your Website</h4>
+      <p class="pr-price">$35<span>/month</span> <em>or</em> $380<span>/year</span></p>
+      <p>Keep your site fresh all year. Every month we refresh it for the season, update it for your events, and make the edits you need, so it never looks out of date.</p>
+      <p class="pr-incl">Pay yearly and save $40.</p>
+    </article>
+    </div>
+  </div>
+
+  <div class="pr-group pr-cat-mkt reveal">
+    <div class="pr-group-head">
+      <h3>Marketing consultation</h3>
+    </div>
+    <p class="pr-group-sub">Find out how easily customers can find you, and what to do next.</p>
+    <div class="pr-grid pr-grid-2">
+    <article class="pr-card pr-card--wide">
+      <h4>Searchability Audit &amp; Growth Plan</h4>
+      <p class="pr-price">$50</p>
+      <p>We check how easily customers can find you online and give you a searchability score, show you what's working and what isn't, and map out a clear next step to help more people discover your business.</p>
+      <p class="pr-note"><strong>Audit and strategy only:</strong> this consultation lays out your next moves. It does not include hands-on edits, fixes, or optimization work.</p>
+    </article>
     </div>
     <p class="pr-more"><a href="marketing.html">More about marketing →</a></p>
+  </div>
+
+  <div class="pr-group pr-cat-web reveal">
+    <div class="pr-group-head">
+      <h3>Website builds</h3>
+      <span class="pr-badge">Every build includes SEO &amp; AEO optimization and the works</span>
+    </div>
+    <p class="pr-group-sub">Custom animated websites built to get you found on Google and in AI answers, and to turn visitors into customers.</p>
+    <div class="pr-grid pr-grid-3">
+    <article class="pr-card">
+      <h4>Landing Page</h4>
+      <p class="pr-price">$350</p>
+      <p>One sharp, focused page that shows off what you do and makes it easy for customers to reach you.</p>
+      <p class="pr-incl">SEO &amp; AEO optimization and the works, built in.</p>
+    </article>
+    <article class="pr-card pr-card--feature">
+      <span class="pr-flag">Full website</span>
+      <h4>Sales Website</h4>
+      <p class="pr-price">$500</p>
+      <p>A full multi-section website designed to turn visitors into paying customers.</p>
+      <p class="pr-incl">SEO &amp; AEO optimization and the works, built in.</p>
+    </article>
+    <article class="pr-card">
+      <h4>Sales &amp; Scheduling Website</h4>
+      <p class="pr-price">$650</p>
+      <p>Everything in the Sales Website, plus online booking so customers can schedule with you anytime.</p>
+      <p class="pr-incl">SEO &amp; AEO optimization and the works, built in.</p>
+    </article>
+    </div>
   </div>
 
   <div class="pr-cta reveal">
