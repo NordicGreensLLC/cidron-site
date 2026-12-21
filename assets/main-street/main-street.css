@@ -1057,3 +1057,9 @@
   --msw-trim-a: #F3EBDD;
   --msw-trim-b: #DCCDB2;
 }
+
+/* Keep the homepage holiday garland from hanging over the tour's caption on phones */
+@media (max-width: 700px) {
+  body:has(.msw-root.msw-embedded.msw-hud-on) .garland { opacity: 0; transition: opacity .3s; }
+  .garland { transition: opacity .3s; }
+}
