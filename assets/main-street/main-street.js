@@ -98,8 +98,14 @@
     let vh = window.innerHeight;
     let zoomScale = 1.28;
     let zoomOffsetY = 0;
+    let headerH = 0;
+    const embedded = root.classList.contains("msw-embedded");
+    const siteHeader = embedded ? document.querySelector("header.top") : null;
+    let hudOn = null;
 
     function measure() {
+      headerH = siteHeader ? Math.round(siteHeader.getBoundingClientRect().height) : 0;
+      if (embedded) root.style.setProperty("--msw-head", headerH + "px");
       vw = stage.clientWidth || window.innerWidth;
       vh = stage.clientHeight || window.innerHeight;
       const firstWin = siteEntries[0] && siteEntries[0].win;
@@ -159,6 +165,24 @@
       });
     });
 
+    // Embedded on the Cidron homepage: "Skip tour" / "See pricing" scroll to the
+    // homepage pricing section instead of leaving the page.
+    const pricingTarget = document.getElementById("pricing");
+    if (root.classList.contains("msw-embedded") && pricingTarget) {
+      const goPricing = (ev) => {
+        ev.preventDefault();
+        const top = pricingTarget.getBoundingClientRect().top + window.scrollY - headerH + 1;
+        window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
+        if (!pricingTarget.hasAttribute("tabindex")) pricingTarget.setAttribute("tabindex", "-1");
+        try { pricingTarget.focus({ preventScroll: true }); } catch (e) {}
+      };
+      root.querySelectorAll("[data-msw-skip], [data-msw-pricing]").forEach((a) => {
+        a.setAttribute("href", "#pricing");
+        a.removeAttribute("target");
+        a.addEventListener("click", goPricing);
+      });
+    }
+
     if (startBtn) {
       startBtn.addEventListener("click", () => scrollToProgress(STOPS[0].jumpP));
     }
@@ -173,7 +197,18 @@
     let activeStopIdx = -1;
     let rafId = 0;
 
+    function updateHudVisibility() {
+      if (!embedded) return;
+      const rect = track.getBoundingClientRect();
+      const on = rect.top <= headerH + 2 && rect.bottom >= window.innerHeight - 2;
+      if (on !== hudOn) {
+        hudOn = on;
+        root.classList.toggle("msw-hud-on", on);
+      }
+    }
+
     function render(p) {
+      updateHudVisibility();
       // 1. Rainbow ribbon progress bar
       if (ribbonFill) {
         ribbonFill.style.transform = "scaleX(" + p.toFixed(4) + ")";
@@ -348,7 +383,7 @@
       if (!rafId) rafId = requestAnimationFrame(tick);
     }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", () => { onScroll(); updateHudVisibility(); }, { passive: true });
     window.addEventListener("resize", () => {
       measure();
       targetP = getTargetProgress();
@@ -358,6 +393,7 @@
 
     measure();
     render(currentP);
+    updateHudVisibility();
   }
 
   document.addEventListener("DOMContentLoaded", function () {

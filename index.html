@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Cidron | Animated websites for small businesses</title>
 <meta name="description" content="Cidron builds custom animated websites for small businesses in Bucks County, PA. Scroll effects, motion and bold design that loads fast on phones.">
 <meta property="og:title" content="Cidron | Websites that make people stop scrolling">
 <meta property="og:description" content="Custom animations, scroll effects and bold design for small businesses. Bucks County, PA.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cidron.onrender.com/">
-<meta property="og:image" content="https://cidron.onrender.com/img/cidron-logo-512.png">
+<meta property="og:url" content="https://cidrondesigns.com/">
+<meta property="og:image" content="https://cidrondesigns.com/img/cidron-logo-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Cidron logo">
@@ -22,6 +23,8 @@
 <link rel="stylesheet" href="holiday.css">
 <link rel="stylesheet" href="christmas.css">
 <link rel="stylesheet" href="showcase/home.css">
+<link rel="stylesheet" href="assets/main-street/main-street.css">
+<link rel="stylesheet" href="pricing.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -36,6 +39,8 @@
 <header class="top">
   <a class="logo" href="#top" aria-label="Cidron home"><picture><source type="image/webp" srcset="img/cidron-logo-128.webp 1x, img/cidron-logo-256.webp 2x"><img src="img/cidron-logo-128.png" srcset="img/cidron-logo-128.png 1x, img/cidron-logo-256.png 2x" width="44" height="44" alt="Cidron"></picture></a>
   <nav class="site-nav" aria-label="Site">
+  <a class="navlink" href="#main-street-walk">Main Street</a>
+  <a class="navlink" href="#pricing">Pricing</a>
   <a class="navlink" href="#showcase">Live demos</a>
   <a class="navlink" href="about.html">About</a>
   <a class="navlink" href="branding.html">Branding</a>
@@ -107,6 +112,317 @@
   </div>
 </section>
 
+  <main>
+    <!-- ====================================================================
+         DROP-IN SECTION: Copy this <section> + main-street.css + main-street.js
+         directly into index.html with zero rework or class collisions.
+         ==================================================================== -->
+    <section id="main-street-walk" class="msw-root msw-embedded" data-msw-root aria-label="Main Street Window Walk portfolio tour">
+      <div class="msw-track">
+        <div class="msw-stage">
+
+          <!-- Layer 1: Golden-Hour Establishing Hero -->
+          <div class="msw-hero">
+            <div class="msw-hero-bg" aria-hidden="true"></div>
+            <div class="msw-hero-scrim" aria-hidden="true"></div>
+            <div class="msw-hero-content">
+              <div class="msw-kicker">Cidron Portfolio Tour · Bucks County, PA</div>
+              <h1 class="msw-hero-title">Walk down our Main Street.</h1>
+              <p class="msw-hero-sub">Scroll to peek inside four local businesses we built — and see what's possible for yours.</p>
+              <button type="button" class="msw-hero-cue" data-msw-start>
+                <span>Start the stroll</span>
+                <span class="msw-hero-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating Story Caption (visible while zoomed inside a window) -->
+          <div class="msw-caption-bar" aria-live="polite">
+            <span class="msw-caption-step">Stop 1 of 5</span>
+            <span class="msw-caption-text">Valley Gap Services · Waving grass &amp; a cursor-driven mower that cuts stripes as you browse.</span>
+          </div>
+
+          <!-- Layer 2: Continuous Sunlit Brick Main Street Track -->
+          <div class="msw-camera">
+            <div class="msw-street">
+              <div class="msw-cornice" aria-hidden="true"></div>
+
+              <!-- Stop 1: Valley Gap Services -->
+              <article class="msw-bay msw-bay--valley" aria-label="Stop 1: Valley Gap Services">
+                <div class="msw-storefront">
+                  <div class="msw-sign-row">
+                    <span class="msw-address">101</span>
+                    <div class="msw-signboard">
+                      <span class="msw-sign-name">Valley Gap Services</span>
+                      <span class="msw-sign-trade">Lawn &amp; Property</span>
+                    </div>
+                  </div>
+                  <div class="msw-awning" aria-hidden="true"></div>
+                  <div class="msw-casing">
+                    <div class="msw-window">
+                      <img class="msw-site-img" src="assets/main-street/site-valleygap.webp" width="1280" height="2900" alt="Valley Gap Services live website preview showing waving grass hero and 11 property service cards" loading="eager" decoding="async">
+                      <div class="msw-glass-sheen" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <div class="msw-sill" aria-hidden="true"></div>
+                </div>
+              </article>
+
+              <!-- Stop 2: The Makery -->
+              <article class="msw-bay msw-bay--makery" aria-label="Stop 2: The Makery">
+                <div class="msw-storefront">
+                  <div class="msw-sign-row">
+                    <span class="msw-address">103</span>
+                    <div class="msw-signboard">
+                      <span class="msw-sign-name">The Makery</span>
+                      <span class="msw-sign-trade">Handmade Crochet</span>
+                    </div>
+                  </div>
+                  <div class="msw-awning" aria-hidden="true"></div>
+                  <div class="msw-casing">
+                    <div class="msw-window">
+                      <img class="msw-site-img" src="assets/main-street/site-makery.webp" width="1280" height="1528" alt="The Makery live website preview showing Aubree's capybara welcome screen and handmade crochet shop" loading="eager" decoding="async">
+                      <div class="msw-glass-sheen" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <div class="msw-sill" aria-hidden="true"></div>
+                </div>
+              </article>
+
+              <!-- Stop 3: Nordic OCD -->
+              <article class="msw-bay msw-bay--ocd" aria-label="Stop 3: Nordic OCD">
+                <div class="msw-storefront">
+                  <div class="msw-sign-row">
+                    <span class="msw-address">105</span>
+                    <div class="msw-signboard">
+                      <span class="msw-sign-name">Nordic OCD</span>
+                      <span class="msw-sign-trade">Auto Detailing</span>
+                    </div>
+                  </div>
+                  <div class="msw-awning" aria-hidden="true"></div>
+                  <div class="msw-casing">
+                    <div class="msw-window">
+                      <img class="msw-site-img" src="assets/main-street/site-nordicocd.webp" width="1280" height="2900" alt="Nordic OCD live website preview showing mobile detailing packages and scroll-powered wash bay" loading="eager" decoding="async">
+                      <div class="msw-glass-sheen" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <div class="msw-sill" aria-hidden="true"></div>
+                </div>
+              </article>
+
+              <!-- Stop 4: Nordic Prints -->
+              <article class="msw-bay msw-bay--prints" aria-label="Stop 4: Nordic Prints">
+                <div class="msw-storefront">
+                  <div class="msw-sign-row">
+                    <span class="msw-address">107</span>
+                    <div class="msw-signboard">
+                      <span class="msw-sign-name">Nordic Prints</span>
+                      <span class="msw-sign-trade">3D Printing</span>
+                    </div>
+                  </div>
+                  <div class="msw-awning" aria-hidden="true"></div>
+                  <div class="msw-casing">
+                    <div class="msw-window">
+                      <img class="msw-site-img" src="assets/main-street/site-nordicprints.webp" width="1280" height="2900" alt="Nordic Prints live website preview showing dark-navy large-format custom 3D printing showcase" loading="eager" decoding="async">
+                      <div class="msw-glass-sheen" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <div class="msw-sill" aria-hidden="true"></div>
+                </div>
+              </article>
+
+              <!-- Stop 5: Your Business Here (Kraft Paper Peel -> Cidron CTA) -->
+              <article class="msw-bay msw-bay--yours" aria-label="Stop 5: Your Business Here">
+                <div class="msw-storefront">
+                  <div class="msw-sign-row">
+                    <span class="msw-address">109</span>
+                    <div class="msw-signboard">
+                      <span class="msw-sign-name">Your Business Here</span>
+                      <span class="msw-sign-trade">Now Available</span>
+                    </div>
+                  </div>
+                  <div class="msw-awning" aria-hidden="true"></div>
+                  <div class="msw-casing">
+                    <div class="msw-window msw-window--cta">
+                      <!-- Unveiled Cidron Conversion Panel -->
+                      <div class="msw-cta-panel">
+                        <div class="msw-cta-ribbon" aria-hidden="true"></div>
+                        <div class="msw-cta-badge">Open Storefront · Free Preview</div>
+                        <h2 class="msw-cta-title">This storefront's open.</h2>
+                        <p class="msw-cta-copy">Let's put your business on Main Street — custom design, scroll-powered motion, and visual enhancements with zero obligation.</p>
+                        <div class="msw-cta-actions">
+                          <a class="msw-cta-btn msw-cta-btn--primary" href="mailto:CidronDesigns@gmail.com?subject=Put%20my%20business%20on%20Main%20Street">Email Cidron</a>
+                          <a class="msw-cta-btn msw-cta-btn--gold" href="tel:+12672728224">Call (267) 272-8224</a>
+                          <a class="msw-cta-btn msw-cta-btn--ghost" data-msw-pricing href="#pricing">See pricing</a>
+                        </div>
+                      </div>
+
+                      <!-- Split Kraft Brown Paper Curtain (peels open on scroll) -->
+                      <div class="msw-kraft-wrap" aria-hidden="true">
+                        <div class="msw-kraft-half msw-kraft-half--left">
+                          <div class="msw-kraft-label">
+                            <span class="msw-kraft-stamp">Coming Soon</span>
+                            <span class="msw-kraft-heading">Your Business Here</span>
+                            <span class="msw-kraft-sub">Keep scrolling to peel back the paper</span>
+                          </div>
+                        </div>
+                        <div class="msw-kraft-half msw-kraft-half--right">
+                          <div class="msw-kraft-label">
+                            <span class="msw-kraft-stamp">Coming Soon</span>
+                            <span class="msw-kraft-heading">Your Business Here</span>
+                            <span class="msw-kraft-sub">Keep scrolling to peel back the paper</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="msw-glass-sheen" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <div class="msw-sill" aria-hidden="true"></div>
+                </div>
+              </article>
+
+              <div class="msw-sidewalk" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Pinned Bottom HUD + Cidron Rainbow Ribbon Scroll Progress -->
+          <div class="msw-hud-wrap">
+            <div class="msw-ribbon-track" aria-hidden="true">
+              <div class="msw-ribbon-fill"></div>
+            </div>
+            <div class="msw-hud" role="navigation" aria-label="Main Street stops">
+              <div class="msw-pills">
+                <button type="button" class="msw-pill is-active" data-msw-jump="0" aria-current="step">Valley Gap</button>
+                <button type="button" class="msw-pill" data-msw-jump="1" aria-current="false">The Makery</button>
+                <button type="button" class="msw-pill" data-msw-jump="2" aria-current="false">Nordic OCD</button>
+                <button type="button" class="msw-pill" data-msw-jump="3" aria-current="false">Nordic Prints</button>
+                <button type="button" class="msw-pill" data-msw-jump="4" aria-current="false">Your Spot</button>
+              </div>
+              <div class="msw-hud-actions">
+                <a class="msw-hud-btn msw-hud-btn--live" data-msw-live href="https://valleygapservices.com" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                <a class="msw-hud-btn msw-hud-btn--back" data-msw-skip href="#pricing">Skip tour</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+<section class="pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="pr-head reveal">
+    <p class="pr-kicker">Services &amp; pricing</p>
+    <h2 id="pricing-title">What Cidron does, and what it costs</h2>
+    <p class="pr-lead">Clear prices up front for websites, upkeep, branding, social media, and marketing. Every website build comes with SEO &amp; AEO optimizations and the works.</p>
+  </div>
+
+  <div class="pr-group reveal">
+    <div class="pr-group-head">
+      <h3>Website build</h3>
+      <span class="pr-badge">SEO &amp; AEO optimizations included on every build</span>
+    </div>
+    <div class="pr-grid pr-grid-3">
+      <article class="pr-card">
+        <h4>Landing Page</h4>
+        <p class="pr-price">$350</p>
+        <p>One focused page that tells people what you do and how to reach you.</p>
+        <p class="pr-incl">Includes SEO &amp; AEO optimizations and the works.</p>
+      </article>
+      <article class="pr-card">
+        <h4>Sales Website</h4>
+        <p class="pr-price">$500</p>
+        <p>A multi-section site built to turn visitors into customers.</p>
+        <p class="pr-incl">Includes SEO &amp; AEO optimizations and the works.</p>
+      </article>
+      <article class="pr-card">
+        <h4>Sales &amp; Scheduling Website</h4>
+        <p class="pr-price">$650</p>
+        <p>Everything in the sales website, plus online scheduling so customers can book with you.</p>
+        <p class="pr-incl">Includes SEO &amp; AEO optimizations and the works.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="pr-group reveal">
+    <div class="pr-group-head"><h3>Webpage maintenance</h3></div>
+    <div class="pr-grid pr-grid-2">
+      <article class="pr-card">
+        <h4>Monthly or yearly</h4>
+        <p class="pr-price">$35<span>/month</span> <em>or</em> $380<span>/year</span></p>
+        <p>Comes with monthly overhauls for seasonal changes, edits for events, and more.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="pr-group reveal">
+    <div class="pr-group-head">
+      <h3>Branding</h3>
+      <span class="pr-badge pr-badge-alt">AI is NOT used for graphic design</span>
+    </div>
+    <div class="pr-grid pr-grid-4">
+      <article class="pr-card">
+        <h4>Seasonal / Logo Updates</h4>
+        <p class="pr-price">$35<span> each</span></p>
+        <p>Until you're happy.</p>
+      </article>
+      <article class="pr-card">
+        <h4>Full Setup</h4>
+        <p class="pr-price">$175</p>
+        <p>Create a logo, Facebook page, Instagram, email, Google verification, design business cards, and more upon request.</p>
+      </article>
+      <article class="pr-card">
+        <h4>Business Card Ready-to-Order File</h4>
+        <p class="pr-price">$25</p>
+        <p>A finished business card file, ready to send to the printer.</p>
+      </article>
+      <article class="pr-card">
+        <h4>Stickers Design Ready-to-Order</h4>
+        <p class="pr-price">$10</p>
+        <p>A sticker design, ready to order.</p>
+      </article>
+    </div>
+    <p class="pr-more"><a href="branding.html">More about branding →</a></p>
+  </div>
+
+  <div class="pr-group reveal">
+    <div class="pr-group-head"><h3>Social media management</h3></div>
+    <div class="pr-grid pr-grid-2">
+      <article class="pr-card">
+        <h4>Weekly Posting Schedule</h4>
+        <p class="pr-price">$10<span>/week</span></p>
+        <p>We give you a weekly schedule with instructions for posting to take out the guesswork.</p>
+      </article>
+      <article class="pr-card">
+        <h4>Social Media Scheduling</h4>
+        <p class="pr-price">$45<span>/week</span></p>
+        <p>You message us with pictures, videos, and information daily, and we compile, edit, and post it all to keep your audience engaged and informed.</p>
+        <p>We can also do all posting once per month if you feed us content, and we rotate and recirculate information with new context.</p>
+      </article>
+    </div>
+    <p class="pr-more"><a href="social.html">More about social media management →</a></p>
+  </div>
+
+  <div class="pr-group reveal">
+    <div class="pr-group-head"><h3>Marketing consultation</h3></div>
+    <div class="pr-grid pr-grid-2">
+      <article class="pr-card">
+        <h4>Searchability Audit &amp; Strategy</h4>
+        <p class="pr-price">$50</p>
+        <p>We audit your searchability score to see what's working and what's not, and build a clear strategy for your next move on how to be found by more people.</p>
+        <p class="pr-note"><strong>Please note:</strong> this is not a service to edit, fix, or optimize anything.</p>
+      </article>
+    </div>
+    <p class="pr-more"><a href="marketing.html">More about marketing →</a></p>
+  </div>
+
+  <div class="pr-cta reveal">
+    <p>Not sure which one fits your business?</p>
+    <a class="btn" href="contact.html">Email me for a free demo</a>
+  </div>
+</section>
+
 <section class="work" id="work">
   <h2 class="reveal">Animation samples</h2>
   <p class="note reveal">A few of the motion styles Cidron can build into your site.</p>
@@ -141,7 +457,7 @@
 </section>
 </main>
 
-<footer><p>© <span id="y">2026</span> Cidron · Bucks County, PA</p></footer>
+<footer><p>© <span id="y">2026</span> Cidron · Bucks County, PA</p><p class="cidron-sig"><a href="https://cidrondesigns.com" target="_blank" rel="noopener noreferrer">Website by Cidron →</a></p></footer>
 
 <div id="santa" aria-hidden="true"><svg viewBox="0 0 276 92" focusable="false"><defs>
 <linearGradient id="gDeer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CE9560"/><stop offset=".55" stop-color="#9A6440"/><stop offset="1" stop-color="#6B4226"/></linearGradient>
@@ -253,6 +569,7 @@
 </g></g></svg></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <script src="main.js" defer></script>
+<script src="assets/main-street/main-street.js" defer></script>
 <script src="holiday.js" defer></script>
 </body>
 </html>

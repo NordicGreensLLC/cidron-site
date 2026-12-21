@@ -1013,3 +1013,37 @@
     display: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Embedded on the Cidron homepage (index.html): the site header stays visible,
+   so the pinned stage sits just below it, and the bottom HUD only shows while
+   the visitor is inside the tour.
+   -------------------------------------------------------------------------- */
+.msw-root.msw-embedded {
+  --msw-head: 0px;
+  /* The homepage stylesheet pads every <section>; the tour must stay full-bleed. */
+  padding: 0;
+  margin: 0;
+}
+.msw-root.msw-embedded .msw-stage {
+  top: var(--msw-head);
+  height: calc(100svh - var(--msw-head));
+}
+.msw-root.msw-embedded .msw-hud-wrap {
+  visibility: hidden;
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.26s ease, visibility 0s linear 0.26s;
+}
+.msw-root.msw-embedded.msw-hud-on .msw-hud-wrap {
+  visibility: visible;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  transition: opacity 0.22s ease, transform 0.26s ease, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .msw-root.msw-embedded .msw-stage { top: auto; height: auto; }
+  .msw-root.msw-embedded .msw-hud-wrap { display: none; }
+}
